@@ -117,12 +117,12 @@ YANDEX_METRIKA = """<!-- Yandex.Metrika counter -->
 <script src="/assets/js/attribution.js?v=20261124"></script>
 <!-- /Yandex.Metrika counter -->"""
 
-# Акция «Пиньята в подарок на день рождения в ноябре».
+# Акция «Пиньята в подарок на день рождения в декабре».
 # Продлена заказчиком 02.11.2026; подарок и условия сохранены.
 PROMO_NOTE = '<p class="promo-badge__note">*Детали акции уточняйте у администратора</p>'
 PROMO_PINATA = (
     '<p class="promo-badge">Дарим пиньяту на&nbsp;празднование дня '
-    'рождения в&nbsp;ноябре*</p>'
+    'рождения в&nbsp;декабре*</p>'
     + PROMO_NOTE
 )
 
