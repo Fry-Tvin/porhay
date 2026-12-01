@@ -2626,3 +2626,8 @@ body main:has(.original-divider) { overflow:clip; }
 .birthday-page main > .section,.birthday-page main > .features { padding-top:10px; padding-bottom:16px; }
 .birthday-page .birthday-steps .section-title,.birthday-page .birthday-bright .section-title { margin-top:0; }
 .birthday-faq-action { padding:0 20px 20px; text-align:center; background:#fff; }
+
+/* One heading inset for every birthday section, including ID-specific blocks. */
+.birthday-page main > :is(.section,.features) { padding-top:10px!important; }
+.birthday-page main > :is(.section,.features) h2 { margin-top:0; }
+.birthday-page .birthday-directions { padding-block:0; }
