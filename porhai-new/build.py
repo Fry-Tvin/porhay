@@ -1020,7 +1020,21 @@ PAGE_SCRIPT = """<script>
       var padding=8-min;
       divider.style.paddingTop=padding+'px';
       divider.style.paddingBottom='8px';
-      divider.style.height=(padding+max+8)+'px';
+      divider.style.height=(padding+max)+'px';
+      var after=dividerColor((function(){var n=divider.nextElementSibling;while(n&&/^(STYLE|SCRIPT|TEMPLATE)$/.test(n.tagName))n=n.nextElementSibling;return n;})());
+      var before=dividerColor((function(){var n=divider.previousElementSibling;while(n&&/^(STYLE|SCRIPT|TEMPLATE)$/.test(n.tagName))n=n.previousElementSibling;return n;})());
+      divider.style.background=before;
+      var svg=divider.querySelector('.birthday-divider-surface');
+      if(!svg){svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.classList.add('birthday-divider-surface');divider.prepend(svg);}
+      svg.setAttribute('viewBox','0 0 '+divider.clientWidth+' '+(padding+max));
+      var circles=[],baseline=0;
+      divider.querySelectorAll('[data-elem-type="shape"]').forEach(function(shape){
+        var st=getComputedStyle(shape),x=parseFloat(st.left),y=parseFloat(st.top),w=shape.offsetWidth,h=shape.offsetHeight;
+        if(x+w<0||x>divider.clientWidth)return;
+        baseline=Math.max(baseline,padding+y+h/2);
+        circles.push('<ellipse cx="'+(x+w/2)+'" cy="'+(padding+y+h/2)+'" rx="'+(w/2)+'" ry="'+(h/2)+'"/>');
+      });
+      svg.innerHTML='<g fill="'+after+'">'+circles.join('')+'<rect x="0" y="'+baseline+'" width="100%" height="'+(padding+max-baseline)+'"/></g>';
     });
   }
   fitBirthdayDividers();
@@ -3725,7 +3739,7 @@ def build_denrozhdeniya():
       <p class="ct__links"><a href="/torty">Все дизайны тортов →</a> <a href="/pinyaty">Все пиньяты →</a></p>
 
       <div class="plans__grid">{plans}</div>
-      <details class="birthday-compare"><summary>Сравнить все пакеты</summary>{render_compare_table(('Мини', 'Под ключ', 'Вип', 'Супер Вип'), DR_COMPARE, DR_COMPARE_REC, DR_COMPARE_COMMON)}</details>
+      <details class="birthday-compare"><summary>Сравнить все пакеты</summary>{render_compare_table(('Мини', 'Под ключ', 'Вип', 'Супер Вип'), DR_COMPARE, DR_COMPARE_REC, DR_COMPARE_COMMON)}</details><div class="birthday-step-action"><a class="btn btn--yellow" href="#birthday-messengers" data-intent="help" data-analytics-placement="packages_help">Помочь с выбором</a></div>
     </div>
   </section>
 
@@ -3749,6 +3763,7 @@ def build_denrozhdeniya():
 
   {home_band('mint', 'white')}
   {render_faq_section()}
+  <div class="birthday-faq-action"><a class="btn btn--yellow" href="#birthday-messengers" data-intent="question" data-analytics-placement="faq_question">Задать свой вопрос</a></div>
 
 
   {home_band('white', 'mint')}
@@ -3824,13 +3839,15 @@ document.addEventListener('click',function(e) {{
  if(!href.startsWith('#popup:') && href!=='#birthday-messengers' && !link.matches('.birthday-actions a[href*="wa.me"],.bd-contact-links a[href*="wa.me"],.bd-contact-links a[href*="t.me"]')) return;
  e.preventDefault();e.stopImmediatePropagation();
  var source=link.dataset.analyticsPlacement||'form';
- var intent=link.dataset.promo ? 'pinata':'dates';
+ var intent=link.dataset.promo ? 'pinata':(link.dataset.intent||'dates');
  var packageLabel=link.dataset.packageLabel||'';
  messengerContext={{placement:source,intent:intent,package:link.dataset.package||''}};
  var text=intent==='pinata'?'Здравствуйте, хочу получить пиньяту на день рождения':'Здравствуйте! Хочу узнать свободные даты на день рождения';
+ if(intent==='help')text='Здравствуйте! Помогите выбрать пакет на день рождения';
+ if(intent==='question')text='Здравствуйте! Хочу задать вопрос о празднике';
  if(packageLabel)text+=' — '+packageLabel.split(',')[0];
  try {{var attribution=JSON.parse(localStorage.getItem('porhay_attribution')||'{{}}');if(attribution.yclid||attribution.utm_source==='ya')text+=' (Я)';}}catch(err){{}}
- chooser.querySelector('[data-messenger-topic]').textContent=intent==='pinata'?'Получить пиньяту на день рождения':(packageLabel||'Узнать свободные даты');
+ chooser.querySelector('[data-messenger-topic]').textContent=intent==='pinata'?'Получить пиньяту на день рождения':(intent==='help'?'Помочь с выбором':(intent==='question'?'Задать свой вопрос':(packageLabel||'Узнать свободные даты')));
  chooser.querySelector('[data-messenger-draft]').textContent=text;
  chooser.querySelector('[data-copy-status]').textContent='';
  chooser.querySelector('[data-messenger="whatsapp"]').href='https://wa.me/79510000499?text='+encodeURIComponent(text);

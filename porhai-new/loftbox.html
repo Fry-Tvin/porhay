@@ -32,7 +32,7 @@
 <meta property="og:description" content="Аренда Loft Box во Владивостоке: банкетный зал, средний и маленький бассейны, фотозоны. Посмотрите стоимость и условия праздника в «Порхай».">
 <meta property="og:image" content="https://xn--80asndg4a.xn--p1ai/assets/img/photo_1_2026-08-21_17-28-51.webp">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="assets/style.css?v=6c3e65ed82b5">
+<link rel="stylesheet" href="assets/style.css?v=b6b780729551">
 </head>
 <body data-lead-type="loftbox">
 <script>document.documentElement.className+=' js'</script>
@@ -2152,7 +2152,21 @@
       var padding=8-min;
       divider.style.paddingTop=padding+'px';
       divider.style.paddingBottom='8px';
-      divider.style.height=(padding+max+8)+'px';
+      divider.style.height=(padding+max)+'px';
+      var after=dividerColor((function(){var n=divider.nextElementSibling;while(n&&/^(STYLE|SCRIPT|TEMPLATE)$/.test(n.tagName))n=n.nextElementSibling;return n;})());
+      var before=dividerColor((function(){var n=divider.previousElementSibling;while(n&&/^(STYLE|SCRIPT|TEMPLATE)$/.test(n.tagName))n=n.previousElementSibling;return n;})());
+      divider.style.background=before;
+      var svg=divider.querySelector('.birthday-divider-surface');
+      if(!svg){svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.classList.add('birthday-divider-surface');divider.prepend(svg);}
+      svg.setAttribute('viewBox','0 0 '+divider.clientWidth+' '+(padding+max));
+      var circles=[],baseline=0;
+      divider.querySelectorAll('[data-elem-type="shape"]').forEach(function(shape){
+        var st=getComputedStyle(shape),x=parseFloat(st.left),y=parseFloat(st.top),w=shape.offsetWidth,h=shape.offsetHeight;
+        if(x+w<0||x>divider.clientWidth)return;
+        baseline=Math.max(baseline,padding+y+h/2);
+        circles.push('<ellipse cx="'+(x+w/2)+'" cy="'+(padding+y+h/2)+'" rx="'+(w/2)+'" ry="'+(h/2)+'"/>');
+      });
+      svg.innerHTML='<g fill="'+after+'">'+circles.join('')+'<rect x="0" y="'+baseline+'" width="100%" height="'+(padding+max-baseline)+'"/></g>';
     });
   }
   fitBirthdayDividers();

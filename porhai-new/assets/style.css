@@ -2619,3 +2619,10 @@ body main:has(.original-divider) { overflow:clip; }
 .birthday-page .original-divider { overflow:visible; }
 .birthday-page .bd-room .video__play { width:42px; height:42px; }
 .birthday-page .bd-room .video__play svg { width:13px; height:15px; margin-left:3px; }
+
+.birthday-page .header,.birthday-page .header.is-stuck { background:transparent!important; box-shadow:none!important; }
+.birthday-page .original-divider [data-elem-type="shape"] { visibility:hidden; }
+.birthday-divider-surface { position:absolute; inset:0; width:100%; height:100%; overflow:visible; pointer-events:none; z-index:0; }
+.birthday-page main > .section,.birthday-page main > .features { padding-top:10px; padding-bottom:16px; }
+.birthday-page .birthday-steps .section-title,.birthday-page .birthday-bright .section-title { margin-top:0; }
+.birthday-faq-action { padding:0 20px 20px; text-align:center; background:#fff; }
