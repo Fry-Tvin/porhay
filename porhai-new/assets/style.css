@@ -2611,3 +2611,7 @@ body main:has(.original-divider) { overflow:clip; }
  .birthday-page .birthday-bright .cards { width:76%; max-width:280px; gap:22px; }
  .birthday-page .birthday-bright .card__caption { font-size:15px; line-height:1.25; }
 }
+
+.birthday-step-action { text-align:center; margin-top:20px; }
+.birthday-page .original-divider { height:105px; padding-top:55px; padding-bottom:23px; }
+.birthday-page main > .section,.birthday-page main > .features { padding-block:20px; }

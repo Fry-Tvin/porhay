@@ -3592,7 +3592,7 @@ def build_denrozhdeniya():
         for icon, title in zip(icons, ('Фотозоны и бассейны', 'Помощь с оформлением', 'Программа для детей', 'Подготовка зала и уборка')))
 
     plan_photos = {
-        'mini': RENTAL_PAGES['whiteroom']['cover'],
+        'mini': 'birthday-mini-dec2026.webp',
         'pod-kluch': RENTAL_PAGES['loftbox']['cover'],
         'vip': DR_GALLERY[2],
         'super-vip': RENTAL_PAGES['combo']['cover'],
@@ -3606,7 +3606,7 @@ def build_denrozhdeniya():
         '<span class="card__plate"><img src="%stild3661-3566-4834-a234-336436346262__photo.webp" alt=""></span>'
         '<figcaption class="card__caption">%s</figcaption></figure>' %
         (IMG,IMG,IMG,img,escape(caption,quote=True),IMG,caption) for i,(img,caption) in enumerate(CARDS))
-    room_cards = ''.join('<article class="bd-room">%s<div class="bd-room__caption"><h3>%s</h3><a href="/%s">О зале →</a></div></article>' % (render_video(data['video'],(data['gallery'][0] if 'gallery' in data else DR_GALLERY[5]) if slug=='combo' else data['cover'],'о зале '+data['gallery_title']),data['gallery_title'],slug) for slug,data in RENTAL_PAGES.items())
+    room_cards = ''.join('<article class="bd-room">%s<div class="bd-room__caption"><h3>%s</h3><a href="/%s">О зале →</a></div></article>' % (render_video(data['video'],{'whiteroom':'birthday-white-dec2026.webp','combo':'birthday-combo-dec2026.webp'}.get(slug,data['cover']),'о зале '+data['gallery_title']),data['gallery_title'],slug) for slug,data in RENTAL_PAGES.items())
     rooms = birthday_carousel('<div class="bd-carousel__track bd-carousel__track--rooms" tabindex="0" aria-label="Видеообзоры залов">'+room_cards+'</div>', 'Обзоры залов', len(RENTAL_PAGES))
     plans = ''.join(
         '<details class="plan birthday-plan" id="plan-%s"><summary><img src="%s" alt="" loading="lazy"><span><strong>%s</strong><span class="plan__price">%s</span></span><span class="bd-arrow" aria-hidden="true">➜</span></summary><div class="birthday-plan__body">'
@@ -3688,6 +3688,7 @@ def build_denrozhdeniya():
   <section class="section birthday-steps"><div class="stage">
     <h2 class="section-title">Организуйте праздник в 5 шагов</h2>
     <ol class="steps">{party_steps}</ol>
+    <div class="birthday-step-action"><a class="btn btn--yellow" href="#birthday-messengers" data-analytics-placement="steps">Забронировать праздник</a></div>
   </div></section>
   {home_band('white', 'mint')}
   <section class="section birthday-bright"><div class="stage">
@@ -3749,7 +3750,7 @@ def build_denrozhdeniya():
           <a href="{wa}" data-analytics-placement="footer">WhatsApp →</a>
           <a href="https://t.me/porhay_vl" data-analytics-placement="footer">Telegram →</a>
         </div>
-        <a class="btn btn--yellow" href="#popup:denrozhdeniya" data-phone-form data-analytics-placement="footer_phone">Оставить номер телефона</a>
+        <a class="btn btn--yellow" href="#popup:denrozhdeniya" data-phone-form data-analytics-placement="footer_phone">Оставить заявку на праздник</a>
       </div>
       <p class="birthday-map-links"><a href="https://yandex.ru/maps/org/porkhay/234292709609/">Открыть в Яндекс Картах</a> · <a href="https://2gis.ru/vladivostok/firm/70000001052379765">Открыть в 2ГИС</a></p>
     </div>
