@@ -1008,6 +1008,23 @@ PAGE_SCRIPT = """<script>
       atom.style.backgroundColor = after;
     });
   });
+  function fitBirthdayDividers() {
+    if (!document.body.classList.contains('birthday-page')) return;
+    document.querySelectorAll('.original-divider').forEach(function(divider) {
+      var min=0,max=0;
+      divider.querySelectorAll('[data-elem-type="shape"]').forEach(function(shape){
+        var style=getComputedStyle(shape),left=parseFloat(style.left),top=parseFloat(style.top);
+        if(left+shape.offsetWidth<0 || left>divider.clientWidth) return;
+        min=Math.min(min,top);max=Math.max(max,top+shape.offsetHeight);
+      });
+      var padding=8-min;
+      divider.style.paddingTop=padding+'px';
+      divider.style.paddingBottom='8px';
+      divider.style.height=(padding+max+8)+'px';
+    });
+  }
+  fitBirthdayDividers();
+  addEventListener('resize',fitBirthdayDividers);
   var oldLines = Array.from(document.querySelectorAll('.original-divider [data-original-motion]'));
   var originalNeedsFrame = false;
   function updateOldLines() {
@@ -3688,7 +3705,7 @@ def build_denrozhdeniya():
   <section class="section birthday-steps"><div class="stage">
     <h2 class="section-title">Организуйте праздник в 5 шагов</h2>
     <ol class="steps">{party_steps}</ol>
-    <div class="birthday-step-action"><a class="btn btn--yellow" href="#birthday-messengers" data-analytics-placement="steps">Забронировать праздник</a></div>
+    <div class="birthday-step-action" data-anim="fadeinup" data-anim-dur="1" data-anim-delay=".5"><a class="btn btn--yellow" href="#birthday-messengers" data-analytics-placement="steps">Забронировать праздник</a></div>
   </div></section>
   {home_band('white', 'mint')}
   <section class="section birthday-bright"><div class="stage">

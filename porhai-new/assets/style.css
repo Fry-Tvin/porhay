@@ -2615,3 +2615,7 @@ body main:has(.original-divider) { overflow:clip; }
 .birthday-step-action { text-align:center; margin-top:20px; }
 .birthday-page .original-divider { height:105px; padding-top:55px; padding-bottom:23px; }
 .birthday-page main > .section,.birthday-page main > .features { padding-block:20px; }
+
+.birthday-page .original-divider { overflow:visible; }
+.birthday-page .bd-room .video__play { width:42px; height:42px; }
+.birthday-page .bd-room .video__play svg { width:13px; height:15px; margin-left:3px; }

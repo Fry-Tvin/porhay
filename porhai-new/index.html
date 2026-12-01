@@ -32,7 +32,7 @@
 <meta property="og:description" content="«Порхай» — детский развлекательный центр во Владивостоке. Дни рождения и выпускные под ключ, аниматоры и шоу-программы. 3 сухих бассейна, фотозоны. Державина, 23.">
 <meta property="og:image" content="https://xn--80asndg4a.xn--p1ai/assets/img/tild3463-6130-4836-a539-636430646232__vector.webp">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="assets/style.css?v=0605698b4feb">
+<link rel="stylesheet" href="assets/style.css?v=6c3e65ed82b5">
 </head>
 <body class="home-page" data-lead-type="general">
 <script>document.documentElement.className+=' js'</script>
@@ -2596,6 +2596,23 @@
       atom.style.backgroundColor = after;
     });
   });
+  function fitBirthdayDividers() {
+    if (!document.body.classList.contains('birthday-page')) return;
+    document.querySelectorAll('.original-divider').forEach(function(divider) {
+      var min=0,max=0;
+      divider.querySelectorAll('[data-elem-type="shape"]').forEach(function(shape){
+        var style=getComputedStyle(shape),left=parseFloat(style.left),top=parseFloat(style.top);
+        if(left+shape.offsetWidth<0 || left>divider.clientWidth) return;
+        min=Math.min(min,top);max=Math.max(max,top+shape.offsetHeight);
+      });
+      var padding=8-min;
+      divider.style.paddingTop=padding+'px';
+      divider.style.paddingBottom='8px';
+      divider.style.height=(padding+max+8)+'px';
+    });
+  }
+  fitBirthdayDividers();
+  addEventListener('resize',fitBirthdayDividers);
   var oldLines = Array.from(document.querySelectorAll('.original-divider [data-original-motion]'));
   var originalNeedsFrame = false;
   function updateOldLines() {
