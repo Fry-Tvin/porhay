@@ -2631,3 +2631,21 @@ body main:has(.original-divider) { overflow:clip; }
 .birthday-page main > :is(.section,.features) { padding-top:10px!important; }
 .birthday-page main > :is(.section,.features) h2 { margin-top:0; }
 .birthday-page .birthday-directions { padding-block:0; }
+
+/* December morning rental: one reusable card across the relevant pages. */
+.december-rent { display:flex; align-items:center; justify-content:space-between; gap:24px; max-width:1000px; margin:24px auto 0; padding:24px; background:#dffffe; border:1px solid #78c8c7; border-radius:22px; text-align:left; color:#4a4a4a; }
+.december-rent__copy { min-width:0; max-width:650px; }
+.december-rent__tag { display:inline-block; padding:5px 10px; border-radius:20px; background:#fff; color:#205f63; font-size:14px; font-weight:800; }
+.december-rent h3 { margin:12px 0 6px; font-size:26px; line-height:1.2; }
+.december-rent p { font-size:16px; line-height:1.45; margin:8px 0 0; }
+.december-rent .december-rent__price { font-size:34px; font-weight:900; color:#205f63; margin:0 0 10px; }
+.december-rent__price span { font-size:18px; }
+.december-rent .december-rent__terms,.december-rent .promo-badge__note { font-size:13px; margin:8px 0 0; }
+.december-rent .btn { flex-shrink:0; font-weight:800; min-width:0; }
+.december-rent .december-rent__intro { font-weight:800; }
+.birthday-page .december-rent { background:#fff; }
+@media(max-width:767px) {
+ .december-rent { flex-direction:column; align-items:stretch; gap:18px; padding:20px; margin-top:20px; }
+ .december-rent h3 { font-size:24px; }
+ .december-rent .btn { width:100%; min-height:48px; height:auto; padding:12px 16px; }
+}

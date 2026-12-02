@@ -126,6 +126,19 @@ PROMO_PINATA = (
     + PROMO_NOTE
 )
 
+def render_december_rent(birthday=False):
+    """December 2026 morning rental offer; Combo+ is explicitly excluded."""
+    href = '#birthday-messengers' if birthday else 'https://wa.me/79510000499?text=' + quote('Здравствуйте! Хочу арендовать зал в декабре в будний день с 10:00 до 13:00 по акции 2 500 ₽/час. Какие даты свободны?')
+    intro = '<p class="december-rent__intro">Хотите организовать праздник сами?</p>' if birthday else ''
+    return f'''<aside class="december-rent" aria-label="Декабрьская акция на аренду зала">
+      <div class="december-rent__copy"><span class="december-rent__tag">Только в декабре 2026</span>{intro}
+      <h3>Утро для вашего праздника</h3><p class="december-rent__price">2 500 ₽<span>/час</span></p>
+      <p>Аренда White Room или Loft Box в будни с 10:00 до 13:00. Можно забронировать от 1 часа.</p>
+      <p class="december-rent__terms">Предложение на аренду зала. На «Комбо+» не действует.</p>{PROMO_NOTE}</div>
+      <a class="btn btn--yellow" href="{href}" data-intent="rent" data-analytics-placement="december_rent">Узнать свободные даты</a>
+    </aside>'''
+
+
 # --- Кляксы ---------------------------------------------------------------
 # Две «фигмовские» ссылки в оригинале битые; локальные копии тех же файлов
 # лежат в экспорте и подставлены здесь.
@@ -1695,6 +1708,7 @@ def build():
         <h2 class="section__title" data-anim="fadeinup" data-anim-dur="1">Праздники «под ключ»</h2>
         <p class="section__lead" data-anim="fadeinup" data-anim-dur="1" data-anim-delay=".15">Аниматор/шоу-программа и&nbsp;фотограф включены в&nbsp;стоимость</p>
         {PROMO_PINATA}
+        {render_december_rent()}
       </div>
       {render_packages_carousel()}
       <div class="cta-band cta-band--pair">
@@ -3336,6 +3350,7 @@ def render_rental_page(slug):
   <section class="pricelist">
     <div class="stage">
       <h2 class="pricelist__title">{p['price_title']}</h2>
+      {render_december_rent() if slug in ('whiteroom', 'loftbox') else ''}
       <p class="pricelist__descr">{p['price_descr']}</p>
       <div class="pricelist__grid">{price_groups}</div>
     </div>
@@ -3740,6 +3755,7 @@ def build_denrozhdeniya():
 
       <div class="plans__grid">{plans}</div>
       <details class="birthday-compare"><summary>Сравнить все пакеты</summary>{render_compare_table(('Мини', 'Под ключ', 'Вип', 'Супер Вип'), DR_COMPARE, DR_COMPARE_REC, DR_COMPARE_COMMON)}</details><div class="birthday-step-action"><a class="btn btn--yellow" href="#birthday-messengers" data-intent="help" data-analytics-placement="packages_help">Помочь с выбором</a></div>
+      {render_december_rent(birthday=True)}
     </div>
   </section>
 
@@ -3843,11 +3859,13 @@ document.addEventListener('click',function(e) {{
  var packageLabel=link.dataset.packageLabel||'';
  messengerContext={{placement:source,intent:intent,package:link.dataset.package||''}};
  var text=intent==='pinata'?'Здравствуйте, хочу получить пиньяту на день рождения':'Здравствуйте! Хочу узнать свободные даты на день рождения';
+ if(intent==='rent')text='Здравствуйте! Хочу арендовать зал в декабре в будний день с 10:00 до 13:00 по акции 2 500 ₽/час. Какие даты свободны?';
  if(intent==='help')text='Здравствуйте! Помогите выбрать пакет на день рождения';
  if(intent==='question')text='Здравствуйте! Хочу задать вопрос о празднике';
  if(packageLabel)text+=' — '+packageLabel.split(',')[0];
  try {{var attribution=JSON.parse(localStorage.getItem('porhay_attribution')||'{{}}');if(attribution.yclid||attribution.utm_source==='ya')text+=' (Я)';}}catch(err){{}}
  chooser.querySelector('[data-messenger-topic]').textContent=intent==='pinata'?'Получить пиньяту на день рождения':(intent==='help'?'Помочь с выбором':(intent==='question'?'Задать свой вопрос':(packageLabel||'Узнать свободные даты')));
+ if(intent==='rent')chooser.querySelector('[data-messenger-topic]').textContent='Аренда зала по декабрьской акции';
  chooser.querySelector('[data-messenger-draft]').textContent=text;
  chooser.querySelector('[data-copy-status]').textContent='';
  chooser.querySelector('[data-messenger="whatsapp"]').href='https://wa.me/79510000499?text='+encodeURIComponent(text);
@@ -4548,6 +4566,7 @@ def build_dlyagrupp():
         <h2 class="section-title" data-anim="fadeinup" data-anim-dur="1">Форматы сотрудничества</h2>
       </div>
       <div class="plans__grid">{formats}</div>
+      {render_december_rent()}
     </div>
   </section>
 
