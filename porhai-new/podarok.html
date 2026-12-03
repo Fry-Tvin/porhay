@@ -23,11 +23,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Подарок — второй час посещения бесплатно «Порхай»</title>
 <meta name="robots" content="noindex, nofollow">
-<link rel="stylesheet" href="assets/style.css?v=b753ba6f3d06">
+<link rel="stylesheet" href="assets/style.css?v=ba72d10c96d4">
 </head>
 <body data-lead-type="general">
 <script>document.documentElement.className+=' js'</script>
 
+<dialog class="popup promo-terms" id="promo-terms" aria-labelledby="promo-terms-title"><div class="popup__box"><button class="popup__close" type="button" data-popup-close aria-label="Закрыть">×</button><h2 class="popup__title" id="promo-terms-title">Условия акций</h2><ul class="promo-terms__list"><li>Акция распространяется только на новые бронирования.</li><li>Чтобы воспользоваться акцией, необходимо сказать «БОНУС» при совершении бронирования.</li><li>Акцией можно воспользоваться только в день бронирования.</li><li>Акции не суммируются.</li></ul></div></dialog><script>
+document.addEventListener('DOMContentLoaded',function(){
+ var dialog=document.getElementById('promo-terms');
+ document.querySelectorAll('[data-promo-terms]').forEach(function(link){link.addEventListener('click',function(e){e.preventDefault();if(!dialog.open)dialog.showModal();});});
+ dialog.querySelector('[data-popup-close]').addEventListener('click',function(){dialog.close();});
+ dialog.addEventListener('click',function(e){if(e.target===dialog)dialog.close();});
+});
+</script>
 <main class="gift">
   <a class="gift__logo" href="/" aria-label="Порхай — на главную">
     <img src="assets/img/tild3166-3639-4666-b462-333535343563__photo.svg" alt="Порхай" width="150" height="46">
@@ -45,7 +53,7 @@
     <div class="gift__card gift__card--offer">
       <p>Дарим <strong>сертификат на второй час посещения детского центра&nbsp;— бесплатно</strong>.
       Если вы у&nbsp;нас уже были&nbsp;— для вас действует скидка на&nbsp;посещение 50%.</p>
-      <p class="promo-badge__note">*Детали акции уточняйте у администратора</p>
+      <p class="promo-badge__note">Детали акции уточняйте у администратора или <a href="#promo-terms" data-promo-terms>здесь</a></p>
       <div class="gift__chips">
         <span class="gift__chip">Державина 23</span>
         <span class="gift__chip">10:00 — 21:00</span>
@@ -56,7 +64,7 @@
       <div class="gift__bot-icon" aria-hidden="true">🎁</div>
       <p>Хотите сертификат <strong>на&nbsp;1000&nbsp;₽</strong>? Получите его в&nbsp;нашем
       телеграм-боте <a href="https://t.me/porhay_gift_bot" target="_blank" rel="nofollow noopener noreferrer">@porhay_gift_bot</a></p>
-      <p class="promo-badge__note">*Детали акции уточняйте у администратора</p>
+      <p class="promo-badge__note">Детали акции уточняйте у администратора или <a href="#promo-terms" data-promo-terms>здесь</a></p>
     </div>
 
     <section style="margin-bottom:20px">

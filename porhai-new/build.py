@@ -119,7 +119,24 @@ YANDEX_METRIKA = """<!-- Yandex.Metrika counter -->
 
 # Акция «Пиньята в подарок на день рождения в декабре».
 # Продлена заказчиком 02.11.2026; подарок и условия сохранены.
-PROMO_NOTE = '<p class="promo-badge__note">*Детали акции уточняйте у администратора</p>'
+PROMO_NOTE = '<p class="promo-badge__note">Детали акции уточняйте у администратора или <a href="#promo-terms" data-promo-terms>здесь</a></p>'
+PROMO_TERMS = (
+'<dialog class="popup promo-terms" id="promo-terms" aria-labelledby="promo-terms-title">'
+        '<div class="popup__box"><button class="popup__close" type="button" data-popup-close aria-label="Закрыть">×</button>'
+        '<h2 class="popup__title" id="promo-terms-title">Условия акций</h2>'
+        '<ul class="promo-terms__list"><li>Акция распространяется только на новые бронирования.</li>'
+        '<li>Чтобы воспользоваться акцией, необходимо сказать «БОНУС» при совершении бронирования.</li>'
+        '<li>Акцией можно воспользоваться только в день бронирования.</li>'
+        '<li>Акции не суммируются.</li></ul></div></dialog>'
+)
+PROMO_TERMS += """<script>
+document.addEventListener('DOMContentLoaded',function(){
+ var dialog=document.getElementById('promo-terms');
+ document.querySelectorAll('[data-promo-terms]').forEach(function(link){link.addEventListener('click',function(e){e.preventDefault();if(!dialog.open)dialog.showModal();});});
+ dialog.querySelector('[data-popup-close]').addEventListener('click',function(){dialog.close();});
+ dialog.addEventListener('click',function(e){if(e.target===dialog)dialog.close();});
+});
+</script>"""
 PROMO_PINATA = (
     '<p class="promo-badge">Дарим пиньяту на&nbsp;празднование дня '
     'рождения в&nbsp;декабре*</p>'
@@ -817,6 +834,7 @@ def render_top_chrome():
     nav = ''.join('<li><a class="nav__link" href="%s">%s</a></li>' % (h, t) for t, h in NAV)
     return (
         render_cookie_banner() + '\n\n' +
+        PROMO_TERMS +
         '<header class="header" id="header">'
         '<div class="stage header__inner">'
         '<a class="header__logo" href="/" aria-label="Порхай — на главную">'
@@ -3719,6 +3737,7 @@ def build_denrozhdeniya():
       <img class="birthday-hero__photo" src="{IMG}{DR_COVER}" alt="День рождения в «Порхай»" fetchpriority="high">
       <div class="birthday-actions" id="birthday-actions">
         <a class="btn btn--yellow birthday-gift-primary" href="#birthday-messengers" data-promo="pinata" data-analytics-placement="promo">Получить пиньяту на праздник</a>
+        {PROMO_NOTE}
       </div>
     </div>
   </section>
@@ -3824,10 +3843,6 @@ def build_denrozhdeniya():
    <a data-messenger="telegram" href="https://t.me/porhay_vl" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true">{TG_ICON}</svg>Telegram</a>
    <a data-messenger="max" href="https://max.ru/u/f9LHodD0cOLqrvIA72DMUOdZ1jWjZtmxu15O2okC2Dm2gS5lLfRvIFPf-x4" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true">{MAX_ICON}</svg>MAX</a>
   </div>
-  <p class="messenger-hint">Для MAX скопируйте сообщение и вставьте его в чат:</p>
-  <button type="button" class="messenger-copy">Скопировать сообщение</button>
-  <p class="messenger-draft" data-messenger-draft></p>
-  <p role="status" data-copy-status></p>
  </div>
 </dialog>
 
@@ -3866,8 +3881,6 @@ document.addEventListener('click',function(e) {{
  try {{var attribution=JSON.parse(localStorage.getItem('porhay_attribution')||'{{}}');if(attribution.yclid||attribution.utm_source==='ya')text+=' (Я)';}}catch(err){{}}
  chooser.querySelector('[data-messenger-topic]').textContent=intent==='pinata'?'Получить пиньяту на день рождения':(intent==='help'?'Помочь с выбором':(intent==='question'?'Задать свой вопрос':(packageLabel||'Узнать свободные даты')));
  if(intent==='rent')chooser.querySelector('[data-messenger-topic]').textContent='Аренда зала по декабрьской акции';
- chooser.querySelector('[data-messenger-draft]').textContent=text;
- chooser.querySelector('[data-copy-status]').textContent='';
  chooser.querySelector('[data-messenger="whatsapp"]').href='https://wa.me/79510000499?text='+encodeURIComponent(text);
  chooser.querySelector('[data-messenger="telegram"]').href='https://t.me/porhay_vl?text='+encodeURIComponent(text);
  var current=document.querySelector('dialog[open]');if(current)current.close();
@@ -3875,14 +3888,10 @@ document.addEventListener('click',function(e) {{
  messengerGoal('messenger_open');
  messengerGoal('cta_click',{{cta_text:link.textContent.trim(),flow:'messenger'}});
 }},true);
-chooser.querySelector('.messenger-copy').addEventListener('click',async function(){{
- try {{await navigator.clipboard.writeText(chooser.querySelector('[data-messenger-draft]').textContent);chooser.querySelector('[data-copy-status]').textContent='Сообщение скопировано';}}catch(e){{chooser.querySelector('[data-copy-status]').textContent='Выделите и скопируйте текст сообщения ниже.';}}
-}});
 chooser.querySelectorAll('[data-messenger]').forEach(function(link) {{
  link.addEventListener('click',function(){{
   messengerGoal('messenger_select',{{messenger:link.dataset.messenger}});
   messengerGoal(link.dataset.messenger+'_click',{{flow:'messenger'}});
-  if(link.dataset.messenger==='max' && navigator.clipboard)navigator.clipboard.writeText(chooser.querySelector('[data-messenger-draft]').textContent).catch(function(){{}});
  }});
 }});
 document.querySelectorAll('.bd-carousel').forEach(function (box) {{
@@ -5215,6 +5224,7 @@ def build_podarok():
 <body data-lead-type="general">
 <script>document.documentElement.className+=' js'</script>
 
+{PROMO_TERMS}
 <main class="gift">
   <a class="gift__logo" href="/" aria-label="Порхай — на главную">
     <img src="{IMG}tild3166-3639-4666-b462-333535343563__photo.svg" alt="Порхай" width="150" height="46">

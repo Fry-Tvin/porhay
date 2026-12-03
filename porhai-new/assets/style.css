@@ -2649,3 +2649,8 @@ body main:has(.original-divider) { overflow:clip; }
  .december-rent h3 { font-size:24px; }
  .december-rent .btn { width:100%; min-height:48px; height:auto; padding:12px 16px; }
 }
+
+.promo-badge__note a { color:#205f63; font-weight:700; text-decoration:underline; text-underline-offset:3px; }
+.promo-terms__list { list-style:disc; padding-left:22px; margin:20px 0 0; }
+.promo-terms__list li { margin:12px 0; line-height:1.5; font-size:16px; }
+.birthday-actions .promo-badge__note { grid-column:1/-1; width:100%; margin:8px 0 0; font-size:13px; }
