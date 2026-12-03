@@ -2654,3 +2654,9 @@ body main:has(.original-divider) { overflow:clip; }
 .promo-terms__list { list-style:disc; padding-left:22px; margin:20px 0 0; }
 .promo-terms__list li { margin:12px 0; line-height:1.5; font-size:16px; }
 .birthday-actions .promo-badge__note { grid-column:1/-1; width:100%; margin:8px 0 0; font-size:13px; }
+
+.messenger-promo-terms { margin-top:20px; padding-top:16px; border-top:1px solid #c3e1dd; }
+.messenger-promo-terms[hidden] { display:none; }
+.messenger-promo-terms h4 { margin:0; font-size:16px; color:#205f63; }
+.messenger-promo-terms .promo-terms__list { margin-top:10px; }
+.messenger-promo-terms .promo-terms__list li { font-size:14px; line-height:1.4; margin:8px 0; }

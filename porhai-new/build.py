@@ -3843,6 +3843,7 @@ def build_denrozhdeniya():
    <a data-messenger="telegram" href="https://t.me/porhay_vl" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true">{TG_ICON}</svg>Telegram</a>
    <a data-messenger="max" href="https://max.ru/u/f9LHodD0cOLqrvIA72DMUOdZ1jWjZtmxu15O2okC2Dm2gS5lLfRvIFPf-x4" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true">{MAX_ICON}</svg>MAX</a>
   </div>
+  <div class="messenger-promo-terms" data-messenger-promo-terms hidden><h4>Условия акции</h4><div data-messenger-conditions></div></div>
  </div>
 </dialog>
 
@@ -3884,6 +3885,9 @@ document.addEventListener('click',function(e) {{
  chooser.querySelector('[data-messenger="whatsapp"]').href='https://wa.me/79510000499?text='+encodeURIComponent(text);
  chooser.querySelector('[data-messenger="telegram"]').href='https://t.me/porhay_vl?text='+encodeURIComponent(text);
  var current=document.querySelector('dialog[open]');if(current)current.close();
+ var promoTerms=chooser.querySelector('[data-messenger-promo-terms]');
+ promoTerms.hidden=!(intent==='pinata'||intent==='rent');
+ chooser.querySelector('[data-messenger-conditions]').replaceChildren(document.querySelector('#promo-terms .promo-terms__list').cloneNode(true));
  chooser.showModal();
  messengerGoal('messenger_open');
  messengerGoal('cta_click',{{cta_text:link.textContent.trim(),flow:'messenger'}});
