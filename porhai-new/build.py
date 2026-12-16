@@ -3705,7 +3705,12 @@ def build_denrozhdeniya():
                 .replace('>Спасибо!</p>', '>Заявка принята!</p>')
                 .replace('Мы свяжемся с вами в ближайшее время.',
                          f'Напишем вам в WhatsApp в течение 20 минут (10:00–21:00). Хотите быстрее — напишите нам сами.</p><a href="{wa}" data-analytics-placement="thanks">WhatsApp</a> · <a href="tel:+79510000499" data-analytics-placement="thanks">+7 951 000-04-99</a><p hidden>'))
+    form_source = birthday_popup('denrozhdeniya')
+    chooser_form = form_source[form_source.index('<form '):form_source.rindex('</div></dialog>')]
+    chooser_form = re.sub(r'<a class="birthday-form-wa".*?</a>', '', chooser_form)
+    chooser_form = chooser_form.replace('Запросить даты</button>', 'Отправить заявку</button>')
     popups = birthday_popup('header') + birthday_popup('denrozhdeniya')
+
     faq_ld = faq_jsonld()
 
     html = f"""<!DOCTYPE html>
@@ -3817,7 +3822,7 @@ def build_denrozhdeniya():
           <a href="{wa}" data-analytics-placement="footer">WhatsApp →</a>
           <a href="https://t.me/porhay_vl" data-analytics-placement="footer">Telegram →</a>
         </div>
-        <a class="btn btn--yellow" href="#popup:denrozhdeniya" data-phone-form data-analytics-placement="footer_phone">Оставить заявку на праздник</a>
+        <a class="btn btn--yellow" href="#birthday-messengers" data-analytics-placement="footer_phone">Оставить заявку на праздник</a>
       </div>
       <p class="birthday-map-links"><a href="https://yandex.ru/maps/org/porkhay/234292709609/">Открыть в Яндекс Картах</a> · <a href="https://2gis.ru/vladivostok/firm/70000001052379765">Открыть в 2ГИС</a></p>
     </div>
@@ -3833,11 +3838,13 @@ def build_denrozhdeniya():
 <script type="application/ld+json">{BUSINESS_LD}</script>
 
 {popups}
-<dialog class="popup popup--messengers" id="birthday-messengers" aria-label="Выберите мессенджер">
+<dialog class="popup popup--messengers" id="birthday-messengers" aria-label="Оставить заявку на праздник">
  <div class="popup__box">
   <button type="button" class="popup__close" data-popup-close aria-label="Закрыть">×</button>
-  <h3 class="popup__title">Выберите мессенджер</h3>
-  <p data-messenger-topic></p>
+  <div data-form-head><h3 class="popup__title">Оставить заявку на праздник</h3>
+  <p data-messenger-topic></p><div class="popup__subtitle"><p>Ответим в течение 20 минут (10:00–21:00)</p></div></div>
+  {chooser_form}
+  <p class="birthday-messenger-label">Или напишите нам в мессенджере</p>
   <div class="birthday-messenger-grid">
    <a data-messenger="whatsapp" href="{wa}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true">{WA_ICON}</svg>WhatsApp</a>
    <a data-messenger="telegram" href="https://t.me/porhay_vl" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true">{TG_ICON}</svg>Telegram</a>
@@ -3888,7 +3895,15 @@ document.addEventListener('click',function(e) {{
  var promoTerms=chooser.querySelector('[data-messenger-promo-terms]');
  promoTerms.hidden=!(intent==='pinata'||intent==='rent');
  chooser.querySelector('[data-messenger-conditions]').replaceChildren(document.querySelector('#promo-terms .promo-terms__list').cloneNode(true));
+ var form=chooser.querySelector('[data-form]');
+ if(!form.dataset.sending){{
+  form.hidden=false;chooser.querySelector('[data-form-head]').hidden=false;
+  chooser.querySelector('[data-form-thanks]').hidden=true;
+  chooser.querySelector('[data-form-error]').hidden=true;form.elements.phone.setCustomValidity('');
+ }}
+ chooser.dataset.ctaPlacement=source;chooser.dataset.package=link.dataset.package||'';chooser.dataset.formStarted='';
  chooser.showModal();
+ messengerGoal('form_open');
  messengerGoal('messenger_open');
  messengerGoal('cta_click',{{cta_text:link.textContent.trim(),flow:'messenger'}});
 }},true);

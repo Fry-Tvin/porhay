@@ -2660,3 +2660,7 @@ body main:has(.original-divider) { overflow:clip; }
 .messenger-promo-terms h4 { margin:0; font-size:16px; color:#205f63; }
 .messenger-promo-terms .promo-terms__list { margin-top:10px; }
 .messenger-promo-terms .promo-terms__list li { font-size:14px; line-height:1.4; margin:8px 0; }
+
+.birthday-messenger-label { margin:20px 0 12px; text-align:center; font-size:15px; font-weight:800; color:#205f63; }
+.popup--messengers .form { margin-top:16px; }
+.popup--messengers .popup__subtitle { font-size:14px; margin-top:8px; }
