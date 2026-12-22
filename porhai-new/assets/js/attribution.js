@@ -36,5 +36,25 @@
     var cookie=cookieId();if(cookie){finish(cookie);return;}
     try{if(w.ym){w.ym(112256802,'getClientID',finish);setTimeout(function(){finish('');},1500);}else finish('');}catch(e){finish('');}
   }
-  capture();w.PorhayAttribution={get:get,clientId:clientId};
+  function messageTag(){
+    var a=get(),source=String(a.utm_source||'').toLowerCase(),medium=String(a.utm_medium||'').toLowerCase();
+    if(source==='yandex_business' && medium==='cpc')return ' [ПР:Б'+(a.utm_content==='mini_20261222'?'-М':'')+']';
+    var paid=!!a.yclid || ((source==='ya'||source==='yandex') && (source==='ya'||medium==='cpc'));
+    if(!paid)return '';
+    var campaign=String(a.utm_campaign||''),ad=String(a.utm_content||'');
+    var groups={'715153966':'Д1','716561662':'Д2','716562329':'Д3'};
+    var ads={
+      '1924740229495973293':['715153966','К'],
+      '1926606224210003616':['715153966','А'],
+      '1930505685148583930':['715153966','П'],
+      '1930505685148583931':['715153966','З'],
+      '1927724905349120547':['716561662','К'],
+      '1930505685148583932':['716561662','ДР'],
+      '1927727773314146136':['716562329','Б']
+    };
+    var code=groups[campaign],item=ads[ad];
+    if(code && item && item[0]===campaign)code+='-'+item[1];
+    return ' (Я)'+(code?' [ПР:'+code+']':'');
+  }
+  capture();w.PorhayAttribution={get:get,clientId:clientId,messageTag:messageTag};
 })(window);

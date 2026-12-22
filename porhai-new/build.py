@@ -114,7 +114,7 @@ YANDEX_METRIKA = """<!-- Yandex.Metrika counter -->
     ym(112256802, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
 </script>
 <noscript><div><img src="https://mc.yandex.ru/watch/112256802" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
-<script src="/assets/js/attribution.js?v=20261124"></script>
+<script src="/assets/js/attribution.js?v=20261222"></script>
 <!-- /Yandex.Metrika counter -->"""
 
 # Акция «Пиньята в подарок на день рождения в декабре».
@@ -1003,7 +1003,7 @@ PAGE_SCRIPT = """<script>
     var source = getAttribution();
     var message = 'Здравствуйте! Хочу узнать свободные даты на день рождения';
     if (packageLabel) message += ' — ' + packageLabel.split(',')[0].replace(/^Пакет /, 'пакет ');
-    if (source.yclid || /^(ya|yandex)$/i.test(source.utm_source || '') && (source.utm_source === 'ya' || source.utm_medium === 'cpc')) message += ' (Я)';
+    message += window.PorhayAttribution.messageTag();
     link.href = 'https://wa.me/79510000499?text=' + encodeURIComponent(message);
   }
   if (document.body.classList.contains('birthday-page')) {
@@ -3886,7 +3886,7 @@ document.addEventListener('click',function(e) {{
  if(intent==='help')text='Здравствуйте! Помогите выбрать пакет на день рождения';
  if(intent==='question')text='Здравствуйте! Хочу задать вопрос о празднике';
  if(packageLabel)text+=' — '+packageLabel.split(',')[0];
- try {{var attribution=JSON.parse(localStorage.getItem('porhay_attribution')||'{{}}');if(attribution.yclid||attribution.utm_source==='ya')text+=' (Я)';}}catch(err){{}}
+ try {{text+=window.PorhayAttribution.messageTag();}}catch(err){{}}
  chooser.querySelector('[data-messenger-topic]').textContent=intent==='pinata'?'Получить пиньяту на день рождения':(intent==='help'?'Помочь с выбором':(intent==='question'?'Задать свой вопрос':(packageLabel||'Узнать свободные даты')));
  if(intent==='rent')chooser.querySelector('[data-messenger-topic]').textContent='Аренда зала по декабрьской акции';
  chooser.querySelector('[data-messenger="whatsapp"]').href='https://wa.me/79510000499?text='+encodeURIComponent(text);

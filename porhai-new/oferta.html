@@ -18,7 +18,7 @@
     ym(112256802, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
 </script>
 <noscript><div><img src="https://mc.yandex.ru/watch/112256802" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
-<script src="/assets/js/attribution.js?v=20261124"></script>
+<script src="/assets/js/attribution.js?v=20261222"></script>
 <!-- /Yandex.Metrika counter -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Публичная оферта — Порхай</title>
@@ -79,7 +79,7 @@ document.addEventListener('DOMContentLoaded',function(){
     var source = getAttribution();
     var message = 'Здравствуйте! Хочу узнать свободные даты на день рождения';
     if (packageLabel) message += ' — ' + packageLabel.split(',')[0].replace(/^Пакет /, 'пакет ');
-    if (source.yclid || /^(ya|yandex)$/i.test(source.utm_source || '') && (source.utm_source === 'ya' || source.utm_medium === 'cpc')) message += ' (Я)';
+    message += window.PorhayAttribution.messageTag();
     link.href = 'https://wa.me/79510000499?text=' + encodeURIComponent(message);
   }
   if (document.body.classList.contains('birthday-page')) {
