@@ -114,7 +114,7 @@ YANDEX_METRIKA = """<!-- Yandex.Metrika counter -->
     ym(112256802, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
 </script>
 <noscript><div><img src="https://mc.yandex.ru/watch/112256802" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
-<script src="/assets/js/attribution.js?v=20261222"></script>
+<script src="/assets/js/attribution.js?v=20261223"></script>
 <!-- /Yandex.Metrika counter -->"""
 
 # Акция «Пиньята в подарок на день рождения в декабре».
@@ -1146,6 +1146,7 @@ PAGE_SCRIPT = """<script>
       var payload = {
         name: data.get('name') || '',
         phone: data.get('phone') || '',
+        comment: window.PorhayAttribution.formComment(),
         marketing_consent: data.get('marketing') === 'on',
         page: location.pathname,
         form: formKey,
@@ -1975,6 +1976,7 @@ function sendLead(form, dlgId, on2xx, onError) {{
     var payload = {{
       name: data.get('name') || '',
       phone: data.get('phone') || '',
+        comment: window.PorhayAttribution.formComment(),
       marketing_consent: data.get('marketing') === 'on',
       page: location.pathname,
       form: formKey,

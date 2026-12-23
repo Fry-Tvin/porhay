@@ -21,5 +21,20 @@ const cases=[
 for(const [query,result] of cases){assert.equal(context(query).PorhayAttribution.messageTag(),result);assert.equal(context(query,true).PorhayAttribution.messageTag(),result);}
 const saved={};let c=context(cases[0][0],false,saved);c=context('',false,saved);assert.equal(c.PorhayAttribution.messageTag(),cases[0][1]);c=context('?utm_source=telegram',false,saved);assert.equal(c.PorhayAttribution.messageTag(),'');
 let calls=0;c.PorhayAttribution.clientId(id=>{calls++;assert.equal(id,'')});assert.equal(calls,1);
-const html=fs.readFileSync('porhai-new/denrozhdeniya.html','utf8');assert(html.includes('text+=window.PorhayAttribution.messageTag()'));assert(html.includes('/assets/js/attribution.js?v=20261222'));
+const html=fs.readFileSync('porhai-new/denrozhdeniya.html','utf8');assert(html.includes('text+=window.PorhayAttribution.messageTag()'));assert(html.includes('/assets/js/attribution.js?v=20261223'));
 console.log('Passed: 11 source/ad combinations, blocked storage, return visit, new source, no counter, birthday integration.');
+
+const history={};let initial=context('?utm_source=yandex&utm_medium=cpc&utm_campaign=715153966',false,history);
+let newer=context('?utm_source=telegram&utm_medium=referral',false,history);
+assert.equal(newer.PorhayAttribution.getFirst().utm_source,'yandex');
+assert.equal(newer.PorhayAttribution.get().utm_source,'telegram');
+assert(newer.PorhayAttribution.formComment().includes('campaign=715153966'));
+assert(!newer.PorhayAttribution.formComment().includes('yclid'));
+assert.equal(newer.PorhayAttribution.messageTag(),'');
+assert.equal(context('?utm_source=yandex',true).PorhayAttribution.getFirst().utm_source,'yandex');
+const legacy={porhay_attribution:JSON.stringify({utm_source:'ya',utm_campaign:'715153966',ts:Date.now()})};
+assert.equal(context('?utm_source=telegram',false,legacy).PorhayAttribution.getFirst().utm_source,'ya');
+const expired={porhay_attribution_first_v1:JSON.stringify({utm_source:'expired',ts:Date.now()-91*86400000})};
+assert.equal(context('?utm_source=yandex',false,expired).PorhayAttribution.getFirst().utm_source,'yandex');
+assert(html.includes('comment: window.PorhayAttribution.formComment()'));
+console.log('Passed: distinct early/current touch, legacy snapshot, blocked storage, expiry, no IDs in comment, form integration.');
